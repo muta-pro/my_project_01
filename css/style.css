@@ -1,10 +1,45 @@
 /* ============================================================
-   Menura Plume Studio — stylesheet
-   Plain CSS, no preprocessor, no build step. Custom properties
-   in :root act as the design-token layer (colors + a couple of
-   layout constants); everything else is Grid/Flexbox.
-   ============================================================ */
+   Menura Plume Studio — style.css
+   ============================================================
 
+   CSS controls PRESENTATION: color, typography, spacing, layout,
+   responsive behaviour, hover states and simple visual animations.
+
+   A useful way to think about the three files is:
+
+     index.html  = structure / content
+     style.css   = appearance
+     main.js     = behaviour / interaction
+
+   This stylesheet uses plain CSS. There is no Sass, Tailwind or build step.
+   Most layout is done with modern Flexbox and CSS Grid.
+   ============================================================ */
+ 
+ /* =========================================================
+   CUSTOM FONT
+
+   @font-face tells the browser:
+   "There is a font called Srolemo and this is where its
+   font file lives."
+
+   Because style.css is inside /css and the font is inside
+   /fonts, "../" means go UP one folder first.
+   ========================================================= */
+
+@font-face {
+    font-family: 'Srolemo';
+    src: url('../fonts/Srolemo-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/*
+ * :root is the top-level HTML element.
+ * Variables beginning with -- are CSS custom properties (CSS variables).
+ * Defining the palette once here means the rest of the file can use
+ * var(--bg), var(--copper), etc. instead of repeating hex values.
+ */
 :root {
   --bg: #12160F;          /* page background (dark theme default) */
   --panel: #191E14;       /* raised/alternate section background */
@@ -16,6 +51,11 @@
   --copper-deep: #8A5A2E; /* reserved accent shade, currently unused directly */
 }
 
+/*
+ * Basic reset:
+ * - border-box makes declared widths include padding + borders;
+ * - margin/padding reset removes inconsistent browser defaults.
+ */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
@@ -34,13 +74,19 @@ body {
 }
 
 h1, h2, h3 {
-  font-family: 'Fraunces', Georgia, serif;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+    font-family: 'Srolemo', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
 }
 
 a { color: inherit; }
 
+/*
+ * .wrap is the reusable page-width container.
+ * max-width prevents content becoming too wide on large monitors.
+ * margin: 0 auto centers it horizontally.
+ * left/right padding keeps content away from screen edges.
+ */
 .wrap {
   max-width: 1180px;
   margin: 0 auto;
@@ -68,7 +114,7 @@ nav.wrap {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: 'Fraunces', serif;
+  font-family: 'Srolemo', Georgia, serif;
   font-size: 1.15rem;
   font-weight: 500;
 }
@@ -101,9 +147,11 @@ nav.wrap {
 }
 
 .hero h1 {
-  font-size: clamp(2.6rem, 5vw, 4.1rem);
-  line-height: 1.06;
-  max-width: 12ch;
+    font-family: 'Srolemo', Georgia, serif;
+    font-size: clamp(3.4rem, 7vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: 0.01em;
+    max-width: 10ch;
 }
 
 .hero p.lede {
@@ -146,48 +194,106 @@ nav.wrap {
 
 .btn-ghost:hover { color: var(--ink); text-decoration-color: var(--copper); }
 
-/* ---------- WORDMARK (hero graphic) ----------
-   The 10 <text> letters inside .ring are generated at runtime by
-   drawWordmarkRing() in js/main.js — there is nothing to edit here
-   for the letters themselves, only their styling. */
+/* ============================================================
+   WORDMARK / INTERACTIVE LOGO
+   ============================================================
+
+   Division of responsibility:
+
+     CSS here       → size, font, cursor, focus ring, dot pulse
+     JavaScript     → letter positions, rotation direction/speed,
+                      hover alignment and generated sound
+
+   IMPORTANT:
+   If you want to reverse clockwise/counter-clockwise motion, do NOT edit
+   CSS transforms here. Change `const DIRECTION` near the top of main.js.
+   ============================================================ */
 .wordmark {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
+/*
+ * The logo is a real <button>, which is useful for accessibility and
+ * keyboard control. These declarations visually remove normal button chrome.
+ */
+.wordmark-button {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer; /* hand cursor tells mouse users the mark is clickable */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wordmark-button:focus-visible {
+  outline: 1px solid var(--copper);
+  outline-offset: 8px;
+  border-radius: 50%;
+}
+
 .wordmark svg {
   width: 100%;
   max-width: 380px;
   height: auto;
+  overflow: visible;
 }
 
 .wordmark .quill {
   stroke: var(--copper);
   stroke-width: 1.3;
-}
-
-.wordmark .center-dot { fill: var(--copper); }
-
-.wordmark .ring {
-  /* Pixel values here are interpreted in the SVG's own viewBox
-     coordinate space (240×240), so 120,120 is the true center —
-     no transform-box override needed. */
   transform-origin: 120px 120px;
 }
 
+.wordmark .ring {
+  /*
+   * The SVG viewBox is 240 × 240, so (120px, 120px) is its center.
+   * main.js repeatedly writes transform: rotate(...deg) onto this <g>.
+   * transform-origin tells the browser to rotate around the center rather
+   * than around the group's default origin.
+   *
+   * will-change is a performance hint: this transform changes frequently.
+   */
+  transform-origin: 120px 120px;
+  will-change: transform;
+}
+
+/*
+ * SVG text uses `fill` for its visible color rather than normal CSS `color`.
+ * Change font-size here if you want the circular letters larger/smaller.
+ */
 .wordmark .ring text {
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  font-size: 21px;
-  fill: var(--ink);
+    font-family: 'Srolemo', Georgia, serif;
+    font-weight: 600;
+    font-size: 38px;
+    fill: var(--ink);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .wordmark .ring { animation: spin-ring 60s linear infinite; }
+.wordmark-button:hover .quill,
+.wordmark-button:focus-visible .quill {
+  stroke-width: 1.7;
 }
 
-@keyframes spin-ring { to { transform: rotate(360deg); } }
+.wordmark-button.is-sounding .center-dot {
+  animation: wordmark-pulse 700ms ease-out;
+}
+
+/*
+ * @keyframes defines stages of a CSS animation.
+ * This one makes the center dot expand and return when sound plays.
+ */
+@keyframes wordmark-pulse {
+  0%   { transform: scale(1); opacity: 1; }
+  35%  { transform: scale(2.4); opacity: .75; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark .ring { will-change: auto; }
+  .wordmark-button.is-sounding .center-dot { animation: none; }
+}
 
 /* ---------- CAPABILITIES ---------- */
 .capabilities {
@@ -364,7 +470,13 @@ footer.bottom {
   gap: 10px;
 }
 
-/* ---------- RESPONSIVE ---------- */
+/* ============================================================
+   RESPONSIVE LAYOUT
+   ============================================================
+   @media applies rules only when its condition is true.
+   Below 860px, two-column layouts collapse into one column and the
+   desktop navigation links are hidden to avoid crowding the header.
+   ============================================================ */
 @media (max-width: 860px) {
   .navlinks { display: none; }
   .hero-grid { grid-template-columns: 1fr; }
@@ -377,10 +489,15 @@ footer.bottom {
   .contact-links { flex-direction: column; }
 }
 
-/* ---------- LIGHT MODE ----------
-   Respects the visitor's OS-level setting. :root[data-theme="dark"]
-   is left as a hook if a manual theme toggle gets added later —
-   it currently does nothing on its own. */
+/* ============================================================
+   LIGHT MODE
+   ============================================================
+   prefers-color-scheme reads the visitor's operating-system theme.
+   Instead of rewriting every selector, we replace the CSS variables.
+
+   :root[data-theme="dark"] is kept as a future hook for a manual theme
+   switch. At the moment there is no JavaScript theme toggle.
+   ============================================================ */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     --bg: #F6F3EC;

@@ -1,4 +1,21 @@
 <!DOCTYPE html>
+<!--
+  ============================================================
+  Menura Plume Studio — index.html
+  ============================================================
+
+  HTML defines the STRUCTURE and CONTENT of the page.
+
+  Think of the project like this:
+    index.html    = what exists on the page
+    css/style.css = how those things look
+    js/main.js    = how interactive things behave
+
+  Most elements below use `class="..."` so CSS can style them.
+  A few interactive elements also have `id="..."` so JavaScript can find
+  one exact element with document.getElementById(...).
+  ============================================================
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -11,8 +28,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
+<!--
+  Load our stylesheet. The path is relative to index.html:
+  index.html → css/ → style.css
+-->
 <link rel="stylesheet" href="css/style.css">
-<!-- defer: script queries #ringLetters / form fields, so it must run after the DOM exists -->
+
+<!--
+  Load our JavaScript.
+  `defer` tells the browser to download the script now but execute it only
+  after the HTML has been parsed. That means elements such as #ringLetters
+  already exist when main.js tries to find them.
+-->
 <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -46,16 +73,37 @@
       </div>
     </div>
 
-    <!-- Circular wordmark: static markup here is just the SVG frame
-         (quill line + center dot). The 10 ring letters are drawn
-         in by js/main.js — see drawWordmarkRing(). -->
-    <div class="wordmark">
+    <!--
+      INTERACTIVE WORDMARK
+
+      Why is this a <button> instead of a <div>?
+      Because it performs an action (playing sound). A real button is
+      keyboard-accessible and communicates its role to assistive technology.
+
+      The SVG below contains only the permanent geometry:
+        - vertical quill line
+        - center dot
+        - an empty <g id="ringLetters">
+
+      main.js creates the MENURAPLUME <text> elements inside that empty group.
+      It also rotates the group and generates the click sound.
+
+      To change clockwise/counter-clockwise direction, edit DIRECTION in
+      js/main.js. Do not manually reorder these SVG elements.
+    -->
+    <button
+      class="wordmark wordmark-button"
+      id="wordmarkButton"
+      type="button"
+      aria-label="Play the Menura Plume sonic mark"
+      title="Play the Menura Plume sonic mark"
+    >
       <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Menura Plume Studio circular wordmark">
         <line class="quill" x1="120" y1="4" x2="120" y2="120"/>
-        <circle class="center-dot" cx="120" cy="120" r="2.5"/>
+        <!-- JavaScript inserts the circular letters inside this SVG group. -->
         <g class="ring" id="ringLetters"></g>
       </svg>
-    </div>
+    </button>
   </div>
 </section>
 
@@ -106,8 +154,16 @@
         <p class="contact-note">A few lines is enough to start — this opens a pre-filled email, nothing is sent from the page itself.</p>
       </div>
 
-      <!-- No backend: sendIntake() (js/main.js) builds a mailto: link
-           from these fields on submit. See README for the upgrade path. -->
+      <!--
+        CONTACT FORM
+
+        There is currently no server/backend receiving these fields.
+        The Send button calls sendIntake() in js/main.js, which reads the
+        values and opens a pre-filled `mailto:` link in the visitor's email app.
+
+        Each `id` below is important because JavaScript uses it to locate the
+        corresponding field, e.g. document.getElementById('inName').
+      -->
       <form class="intake" onsubmit="return false;">
         <input type="text" id="inName" placeholder="Name" autocomplete="name">
         <input type="email" id="inEmail" placeholder="Email" autocomplete="email">
