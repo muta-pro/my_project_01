@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menura Plume Studio</title>
+<meta name="description" content="Menura Plume Studio designs and builds apps, websites, brand and sound identity, and the devices that carry them.">
+
+<!-- Fonts: Fraunces (display/serif) for headings, Inter (UI/body) for everything else -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<!-- defer: script queries #ringLetters / form fields, so it must run after the DOM exists -->
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header>
+  <nav class="wrap">
+    <div class="mark">
+      <svg viewBox="0 0 12 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="6" y1="2" x2="6" y2="28" stroke="#C17A3D" stroke-width="1.6"/>
+      </svg>
+      Menura Plume Studio
+    </div>
+    <div class="navlinks">
+      <a href="#work">Capabilities</a>
+      <a href="#about">Studio</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>One studio, every surface you build on.</h1>
+      <p class="lede">Menura Plume Studio designs and builds apps, websites, brand and sound identity, and the devices that carry them — then carries that same identity into the campaigns that put it in front of people.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#contact">Start a project</a>
+        <a class="btn-ghost" href="https://www.linkedin.com/company/menura-plume-studio-1/" target="_blank" rel="noopener">Studio on LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Circular wordmark: static markup here is just the SVG frame
+         (quill line + center dot). The 10 ring letters are drawn
+         in by js/main.js — see drawWordmarkRing(). -->
+    <div class="wordmark">
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Menura Plume Studio circular wordmark">
+        <line class="quill" x1="120" y1="4" x2="120" y2="120"/>
+        <circle class="center-dot" cx="120" cy="120" r="2.5"/>
+        <g class="ring" id="ringLetters"></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPABILITIES ================= -->
+<section class="capabilities" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What the studio builds</h2>
+      <p>Three pillars, one signal. Each can stand alone or combine into one build — and whatever ships carries the client's name first. Menura Plume Studio is the hand behind it, not the byline on top of it.</p>
+    </div>
+    <div class="cap-list">
+      <div class="cap-row">
+        <h3>Build</h3>
+        <p>Apps, websites, and the devices that carry them — engineered to still work well past launch day.</p>
+        <span class="medium">Apps · Websites · Devices</span>
+      </div>
+      <div class="cap-row">
+        <h3>Brand</h3>
+        <p>Identity, motion, and sound working as one signal, so a product feels like itself whether it's silent or in motion.</p>
+        <span class="medium">Identity · Motion · Sound</span>
+      </div>
+      <div class="cap-row">
+        <h3>Reach</h3>
+        <p>Campaigns and ad creative that carry the same identity into the feed — built by the studio that designed it, not handed to another one.</p>
+        <span class="medium">Campaigns · Ad creative · Growth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MANIFESTO ================= -->
+<section class="manifesto" id="about">
+  <div class="wrap">
+    <p>Most studios specialize in a layer — the interface, or the infrastructure underneath it, or the object on the desk. Menura Plume Studio was built to work across all of them, because the best products rarely respect those boundaries.</p>
+    <p>The name comes from the lyrebird: a creature that reproduces almost any sound it hears and turns it into something distinctly its own. That's the operating principle here — learn the material, then build in its native language, whether that's Swift, CSS, or solder.</p>
+    <p>Sound isn't a stretch for a studio named after a bird whose entire reputation rests on mimicking it — so it sits in the same practice as pixels and code, not a separate line item.</p>
+    <p>The goal isn't to keep up with where the medium is heading. It's to help decide where it goes next.</p>
+    <div class="sig">Menura Plume Studio — independent digital &amp; product studio</div>
+  </div>
+</section>
+
+<!-- ================= CONTACT / FOOTER ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <h2>Tell us what you're building.</h2>
+        <p class="contact-note">A few lines is enough to start — this opens a pre-filled email, nothing is sent from the page itself.</p>
+      </div>
+
+      <!-- No backend: sendIntake() (js/main.js) builds a mailto: link
+           from these fields on submit. See README for the upgrade path. -->
+      <form class="intake" onsubmit="return false;">
+        <input type="text" id="inName" placeholder="Name" autocomplete="name">
+        <input type="email" id="inEmail" placeholder="Email" autocomplete="email">
+        <select id="inType">
+          <option value="">What are we building?</option>
+          <option>App</option>
+          <option>Website</option>
+          <option>Brand / identity</option>
+          <option>Sound</option>
+          <option>Device / hardware</option>
+          <option>Campaign / ads</option>
+          <option>Not sure yet</option>
+        </select>
+        <textarea id="inMsg" rows="3" placeholder="What are you trying to do?"></textarea>
+        <button type="button" class="btn" onclick="sendIntake()">Send</button>
+      </form>
+    </div>
+
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/company/menura-plume-studio-1/" target="_blank" rel="noopener">LinkedIn — Menura Plume Studio</a>
+      <a href="https://github.com/muta-pro" target="_blank" rel="noopener">GitHub — muta-pro</a>
+      <a href="mailto:hello@menuraplume.studio">hello@menuraplume.studio</a>
+    </div>
+  </div>
+  <footer class="bottom wrap">
+    <span>© 2026 Menura Plume Studio</span>
+    <span>Amsterdam</span>
+  </footer>
+</section>
+
+</body>
+</html>
